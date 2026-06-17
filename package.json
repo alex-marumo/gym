@@ -1,0 +1,23 @@
+{
+  "name": "gym",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "devDependencies": {
+    "astro": "^6.4.8",
+    "autoprefixer": "10.4.14",
+    "canvas-confetti": "1.6.0",
+    "postcss": "8.4.21",
+    "tailwindcss": "^4.3.1"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.1",
+    "lucide-astro": "^0.556.0"
+  }
+}

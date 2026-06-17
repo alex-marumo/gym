@@ -1,0 +1,110 @@
+---
+import Layout from "../layouts/main.astro";
+import { Dumbbell, Timer, User, Users } from 'lucide-astro';
+
+const services = [
+  { icon: Dumbbell, title: "Strength", desc: "Free weights, cables, machines. No excuses." },
+  { icon: Timer,    title: "Cardio",   desc: "Treadmills, bikes, rowers. Suffer productively." },
+  { icon: User,     title: "Personal Training", desc: "One coach. One goal. Zero distractions." },
+  { icon: Users,    title: "Group Classes",     desc: "Misery loves company. So does progress." },
+  ];
+---
+
+<Layout title="GymName">
+  <!-- Hero -->
+  <section
+    class="relative min-h-screen flex flex-col justify-center items-center text-center px-6 overflow-hidden"
+  >
+    <!-- Background image -->
+    <img
+      src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80"
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover opacity-30"
+    />
+    <!-- Dark overlay -->
+    <div class="absolute inset-0 bg-zinc-950/70"></div>
+
+    <!-- Content -->
+    <div class="relative z-10">
+      <h1 class="text-6xl font-black uppercase tracking-tight text-white">
+        Forge Your <span class="text-red-500">Limits</span>
+      </h1>
+      <p class="mt-4 text-zinc-400 text-lg max-w-md">
+        A no-nonsense training space built for people who actually show up.
+      </p>
+      <a
+        href="#contact"
+        class="mt-8 inline-block px-8 py-3 bg-red-500 hover:bg-red-600 text-white font-bold uppercase tracking-widest transition-colors rounded-sm"
+      >
+        Book a Session
+      </a>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section
+    id="services"
+    class="relative py-32 px-6 bg-zinc-900"
+    style="clip-path: polygon(0 5%, 100% 0%, 100% 95%, 0% 100%);"
+  >
+    <div class="max-w-5xl mx-auto">
+      <h2
+        class="text-4xl font-black uppercase tracking-tight text-center mb-16"
+      >
+        What We <span class="text-red-500">Train</span>
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          services.map(({ icon: Icon, title, desc }) => (
+            <div class="group p-6 border border-zinc-700 hover:border-red-500 transition-all duration-300 rounded-sm">
+              <Icon class="w-8 h-8 text-red-500" />
+              <h3 class="mt-4 text-lg font-bold uppercase tracking-wide">
+                {title}
+              </h3>
+              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">{desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-24 px-6 max-w-xl mx-auto text-center">
+    <h2 class="text-4xl font-black uppercase tracking-tight mb-4">
+      Get In Touch
+    </h2>
+    <p class="text-zinc-400 mb-10">Ready to start? Drop us a message.</p>
+    <form
+      action="https://api.web3forms.com/submit"
+      method="POST"
+      class="space-y-4 text-left"
+    >
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY" />
+      <input
+        type="text"
+        name="name"
+        placeholder="Your Name"
+        class="w-full bg-zinc-900 border border-zinc-700 rounded-sm px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500"
+      />
+      <input
+        type="email"
+        name="email"
+        placeholder="Your Email"
+        class="w-full bg-zinc-900 border border-zinc-700 rounded-sm px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500"
+      />
+      <textarea
+        name="message"
+        rows="4"
+        placeholder="Your Message"
+        class="w-full bg-zinc-900 border border-zinc-700 rounded-sm px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-red-500"
+      ></textarea>
+      <button
+        type="submit"
+        class="w-full bg-red-500 hover:bg-red-600 text-white font-bold uppercase tracking-widest py-3 transition-colors rounded-sm"
+      >
+        Send
+      </button>
+    </form>
+  </section>
+</Layout>
